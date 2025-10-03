@@ -1,0 +1,326 @@
+       body {
+           font-family: Arial, sans-serif;
+           max-width: 400px;
+           margin: 50px auto;
+           padding: 20px;
+         
+           background-color: #f0f0f0;
+       }
+
+       .calculator {
+           background: white;
+           border-radius: 10px;
+           padding: 20px;
+           box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+       }
+
+       #answer {
+           width: 100%;
+           height: 60px;
+           font-size: 24px;
+           text-align: right;
+           padding: 10px;
+           margin-bottom: 20px;
+           border: 2px solid #ddd;
+           border-radius: 5px;
+           background: #f9f9f9;
+       }
+
+       .buttons {
+           display: grid;
+           grid-template-columns: repeat(4, 1fr);
+           gap: 10px;
+       }
+
+       .calc-btn {
+           height: 60px;
+           font-size: 18px;
+           border: none;
+           border-radius: 5px;
+           cursor: pointer;
+           transition: background-color 0.2s;
+       }
+
+       .calc-btn:hover {
+           opacity: 0.8;
+       }
+
+       .calc-btn.number {
+           background: #e0e0e0;
+       }
+
+       .calc-btn.operator {
+           background: #ff9500;
+           color: white;
+       }
+
+       .calc-btn.clear {
+           background: #ff3333;
+           color: white;
+       }
+
+       .calc-btn.equals {
+           background: #ff9500;
+           color: white;
+       }
+
+       .controls {
+           margin-top: 20px;
+           display: flex;
+           gap: 10px;
+       }
+
+       button {
+           padding: 10px 20px;
+           border: none;
+           border-radius: 5px;
+           cursor: pointer;
+           background: #007bff;
+           color: white;
+       }
+
+       .history-panel {
+           display: none;
+           position: fixed;
+           top: 50%;
+           left: 50%;
+           transform: translate(-50%, -50%);
+           background: white;
+           border: 2px solid #ddd;
+           border-radius: 10px;
+           padding: 20px;
+           max-width: 300px;
+           width: 90%;
+           z-index: 1000;
+       }
+
+       .history-panel.show {
+           display: block;
+       }
+
+       .overlay {
+           display: none;
+           position: fixed;
+           top: 0;
+           left: 0;
+           width: 100%;
+           height: 100%;
+           background: rgba(0, 0, 0, 0.5);
+           z-index: 999;
+       }
+
+       .overlay.show {
+           display: block;
+       }
+
+       /* ==========================================
+          THEME STYLES - Light and Dark Themes
+          ========================================== */
+
+       /* Light Theme (Default - Day Time) */
+       body.light-theme {
+           background-color: #f0f0f0;
+           color: #333;
+       }
+
+       body.light-theme .calculator {
+           background: white;
+           box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+       }
+
+       body.light-theme #answer {
+           background: #f9f9f9;
+           border: 2px solid #ddd;
+           color: #333;
+       }
+
+       body.light-theme button {
+           background: #f1f1f1;
+           color: #333;
+           border: 1px solid #ccc;
+       }
+
+       body.light-theme button:hover {
+           background: #e0e0e0;
+       }
+
+       body.light-theme .operator {
+           background: #007bff !important;
+           color: white !important;
+       }
+
+       body.light-theme .operator:hover {
+           background: #0056b3 !important;
+       }
+
+       /* Dark Theme (Evening/Night Time) */
+       body.dark-theme {
+           background-color: #1a1a1a;
+           color: #fff;
+       }
+
+       body.dark-theme .calculator {
+           background: #2d2d2d;
+           box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+       }
+
+       body.dark-theme #answer {
+           background: #1e1e1e;
+           border: 2px solid #555;
+           color: #fff;
+       }
+
+       body.dark-theme button {
+           background: #404040;
+           color: #fff;
+           border: 1px solid #555;
+       }
+
+       body.dark-theme button:hover {
+           background: #505050;
+       }
+
+       body.dark-theme .operator {
+           background: #ff6b35 !important;
+           color: white !important;
+       }
+
+       body.dark-theme .operator:hover {
+           background: #e55a2e !important;
+       }
+
+       body.dark-theme .history-panel {
+           background: #2d2d2d;
+           border: 1px solid #555;
+           color: #fff;
+       }
+
+       body.dark-theme .history-item {
+           border-bottom: 1px solid #555;
+       }
+
+       body.dark-theme .history-item:hover {
+           background: #404040;
+       }
+
+       /* Smooth transition for theme changes */
+       body, .calculator, #answer, button {
+           transition: all 0.3s ease;
+       }
+
+       /* ==========================================
+          SCIENTIFIC CALCULATOR STYLES
+          ========================================== */
+
+       .scientific-buttons {
+           margin-top: 15px;
+           padding: 15px;
+           border: 2px solid #007bff;
+           border-radius: 8px;
+           background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+       }
+
+       .sci-row {
+           display: grid;
+           grid-template-columns: repeat(4, 1fr);
+           gap: 8px;
+           margin-bottom: 8px;
+       }
+
+       .sci-row:last-child {
+           margin-bottom: 0;
+       }
+
+       .scientific {
+           background: linear-gradient(145deg, #007bff, #0056b3) !important;
+           color: white !important;
+           font-size: 12px !important;
+           font-weight: bold;
+           border: none !important;
+           border-radius: 6px;
+           height: 40px;
+           cursor: pointer;
+           transition: all 0.2s ease;
+       }
+
+       .scientific:hover {
+           background: linear-gradient(145deg, #0056b3, #004085) !important;
+           transform: translateY(-1px);
+           box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+       }
+
+       .scientific:active {
+           transform: translateY(0);
+           box-shadow: 0 2px 4px rgba(0, 123, 255, 0.3);
+       }
+
+       /* Special styling for specific scientific buttons */
+       button[onclick*="π"], button[onclick*="e"] {
+           background: linear-gradient(145deg, #28a745, #1e7e34) !important;
+       }
+
+       button[onclick*="π"]:hover, button[onclick*="e"]:hover {
+           background: linear-gradient(145deg, #1e7e34, #155724) !important;
+       }
+
+       #deg-rad-btn {
+           background: linear-gradient(145deg, #ffc107, #e0a800) !important;
+           color: #000 !important;
+       }
+
+       #deg-rad-btn:hover {
+           background: linear-gradient(145deg, #e0a800, #d39e00) !important;
+       }
+
+       /* Dark theme for scientific calculator */
+       body.dark-theme .scientific-buttons {
+           background: linear-gradient(145deg, #2d2d2d, #1a1a1a);
+           border-color: #ff6b35;
+       }
+
+       body.dark-theme .scientific {
+           background: linear-gradient(145deg, #ff6b35, #e55a2e) !important;
+       }
+
+       body.dark-theme .scientific:hover {
+           background: linear-gradient(145deg, #e55a2e, #d14820) !important;
+           box-shadow: 0 4px 8px rgba(255, 107, 53, 0.3);
+       }
+
+       body.dark-theme button[onclick*="π"], 
+       body.dark-theme button[onclick*="e"] {
+           background: linear-gradient(145deg, #20c997, #1aa179) !important;
+       }
+
+       body.dark-theme #deg-rad-btn {
+           background: linear-gradient(145deg, #ffc107, #e0a800) !important;
+           color: #000 !important;
+       }
+
+       /* Calculator mode indicator */
+       .mode-indicator {
+           text-align: center;
+           padding: 5px;
+           margin-bottom: 10px;
+           background: #e9ecef;
+           border-radius: 4px;
+           font-weight: bold;
+           font-size: 14px;
+       }
+
+       body.dark-theme .mode-indicator {
+           background: #404040;
+           color: #fff;
+       }
+
+       /* Responsive design for scientific mode */
+       @media (max-width: 480px) {
+           .scientific {
+               font-size: 10px !important;
+               height: 35px;
+           }
+           
+           .sci-row {
+               gap: 5px;
+           }
+       }
