@@ -42,25 +42,7 @@ function simulatePostRequest(data, targetUrl) {
         // Display success message
         displayPostResult(data, targetUrl);
         
-        // In a real application, you would send data to server like this:
-        /*
-        fetch(targetUrl, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(data)
-        })
-        .then(response => response.json())
-        .then(result => {
-            console.log('Success:', result);
-            displayPostResult(data, targetUrl);
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            alert('Error submitting form');
-        });
-        */
+   
     }, 1000);
 }
 
