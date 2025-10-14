@@ -3,87 +3,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Microfinance Business</title>
-    <link rel = "stylesheet" href = "C:\Users\Aron\OneDrive\Desktop\MyCode\WebDecvelop\Malcolm\main.css"/>
-     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <title>Calculator</title>
+    <script src="calculator.js"></script>
+    <link rel = "stylesheet" href = "style.css"/>
 </head>
 <body>
-    <nav>
-        <ul>
-            <li><a href="Main.html">Home</a></li>
-            <li><a href="#ABTS">About Us</a></li>
-            <li><a href="#Serv">Services</a></li>
-            <li><a href="#Conts">Contact</a></li>
-            <li><a href="Log_In.html">Login (POST)</a></li>
-            <li><a href="get_form.html">GET Form</a></li>
-           
-        </ul>
-    </nav>
-    <div class="cont">
-        <h1>Welcome to Our Small Business</h1>
-        <p>Welcome to Microfinance Business Empire, We are committed to empowering communities through financial inclusion.
-             Our mission is to provide accessible and affordable financial services to individuals and small businesses, helping them achieve their goals and improve their livelihoods. 
-             Explore our services and learn how we can support your journey to financial stability and success.</p>
-        <img src="Micro1.jpg" alt="Our Badge">
-    </div>
-    <div class="cont" id="ABTS">
-        <h1>About Us</h1>
-        <p>At Microfinance Business Empre, we believe in the transformative power of financial inclusion. 
-            Our mission is to bridge the gap between traditional banking and underserved communities by offering tailored financial solutions.
-             Our dedicated team is passionate about helping individuals and small businesses access the resources they need to thrive. 
-             We are committed to transparency, integrity, and community development, and we strive to create positive, lasting impacts in the communities we serve</p>
-    </div>
-    <div class="cont" ID = "Serv">
-        <h1>Our Services</h1>
-        <p>Here's a list of the services we offer:</p>
-        <ul type = "disc">
-            <li > <a href="secure.html" target = blank> Secure Loand</a></li>
-            <li><a href="Mortgage.html"> Auction </a> </li>
-            <li><a href="stealing.html"> Stealing</a></li>
-        </ul>
-        <ol type="i"> 
-            <li> Enable s</li>
-            <li> display s</li>
-            <li> ter s</li>
-        </ol>
-        <dl>
-            <dt> Aboutuer</dt>
-                <dd>
-                    We are the worst yiu will ever seee!!
-                </dd>
-            
-        </dl>
-        <table border = "1px solid green">
-            <tr>
-                <th> Name </th>
-                <th> nUMBER</td>
-                <tH> DETAIL</th>
-            </tr>
-            <tr>
-                <td> Aronir</td>
-                <td> 1</td>
-                <td> &copy</td>
-            </tr>
-        </table>
-
-    </div>
-    <div class="cont" id = "Conts">
-        <h1>Contact Us</h1>
-        <form action="Main.html" method="post">
-            <label for="name">Name:</label>
-            <input type="text" id="name" name="name" required>
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required>
-            <label for="password">Password:</label>
-            <input type="password" id="password" name="password" required>
-            <label for="message">Message:</label>
-            <textarea id="message" name="message" rows="4" placeholder="thanks for the service I will ot come agin"></textarea>
-            <button type="submit">Submit</button>
+    <div class="calculator">
+        <input type="text" id="answer" readonly>
         
-        </form>
+        <div class="buttons">
+            <button class="calc-btn clear" onclick="clearScreen()">C</button>
+            <button class="calc-btn operator" onclick="deleteLast()">⌫</button>
+            <button class="calc-btn operator" onclick="appendToScreen('/')">/</button>
+            <button class="calc-btn operator" onclick="appendToScreen('*')">×</button>
+            
+            <button class="calc-btn number" onclick="appendToScreen('7')">7</button>
+            <button class="calc-btn number" onclick="appendToScreen('8')">8</button>
+            <button class="calc-btn number" onclick="appendToScreen('9')">9</button>
+            <button class="calc-btn operator" onclick="appendToScreen('-')">-</button>
+            
+            <button class="calc-btn number" onclick="appendToScreen('4')">4</button>
+            <button class="calc-btn number" onclick="appendToScreen('5')">5</button>
+            <button class="calc-btn number" onclick="appendToScreen('6')">6</button>
+            <button class="calc-btn operator" onclick="appendToScreen('+')">+</button>
+            
+            <button class="calc-btn number" onclick="appendToScreen('1')">1</button>
+            <button class="calc-btn number" onclick="appendToScreen('2')">2</button>
+            <button class="calc-btn number" onclick="appendToScreen('3')">3</button>
+            <button class="calc-btn equals" onclick="calculate()" style="grid-row: span 2;">=</button>
+            
+            <button class="calc-btn number" onclick="appendToScreen('0')" style="grid-column: span 2;">0</button>
+            <button class="calc-btn number" onclick="appendToScreen('.')">.</button>
+        </div>
+        
+        <!-- Scientific Calculator Buttons (Initially Hidden) -->
+        <div class="scientific-buttons" id="scientific-buttons" style="display: none;">
+            <div class="sci-row">
+                <button class="calc-btn scientific" onclick="appendFunction('sin(')">sin</button>
+                <button class="calc-btn scientific" onclick="appendFunction('cos(')">cos</button>
+                <button class="calc-btn scientific" onclick="appendFunction('tan(')">tan</button>
+                <button class="calc-btn scientific" onclick="appendFunction('log(')">log</button>
+            </div>
+            
+            <div class="sci-row">
+                <button class="calc-btn scientific" onclick="appendFunction('asin(')">asin</button>
+                <button class="calc-btn scientific" onclick="appendFunction('acos(')">acos</button>
+                <button class="calc-btn scientific" onclick="appendFunction('atan(')">atan</button>
+                <button class="calc-btn scientific" onclick="appendFunction('ln(')">ln</button>
+            </div>
+            
+            <div class="sci-row">
+                <button class="calc-btn scientific" onclick="appendToScreen('π')">π</button>
+                <button class="calc-btn scientific" onclick="appendToScreen('e')">e</button>
+                <button class="calc-btn scientific" onclick="appendFunction('sqrt(')">√</button>
+                <button class="calc-btn scientific" onclick="appendToScreen('^')">x^y</button>
+            </div>
+            
+            <div class="sci-row">
+                <button class="calc-btn scientific" onclick="appendToScreen('(')">(</button>
+                <button class="calc-btn scientific" onclick="appendToScreen(')')">)</button>
+                <button class="calc-btn scientific" onclick="toggleDegRad()" id="deg-rad-btn">DEG</button>
+                <button class="calc-btn scientific" onclick="factorial()">x!</button>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button id="history-btn">History</button>
+            <button id="theme-toggle">Toggle Theme</button>
+            <button id="calc-mode-toggle">Scientific Mode</button>
+        </div>
     </div>
-    <div class="social-icons">
-        <i class="fa fa-facebook-official" aria-hidden="true"></i>
+    
+    <div class="overlay" onclick="closeHistory()"></div>
+    <div id="history-panel" class="history-panel">
+        <h3>Calculator History</h3>
+        <div id="history-list"></div>
+        <div style="margin-top: 15px;">
+            <button id="clear-history">Clear History</button>
+            <button id="close-history" onclick="closeHistory()">Close</button>
+        </div>
+    
     </div>
+
+   
 </body>
 </html>
